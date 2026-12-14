@@ -1,5 +1,5 @@
-import {mountAvatar} from './avatar.js?v=6ad424c5f1b1';
-import {KEY,ITEMS,ATTRS,STATES,currentDie,toggleState,fresh,normalize,migrate,apply,stepValue,changeMaximum} from './tracker-core.js?v=6ad424c5f1b1';
+import {mountAvatar} from './avatar.js?v=2e05ec40a38d';
+import {KEY,ITEMS,ATTRS,STATES,currentDie,toggleState,fresh,normalize,migrate,apply,stepValue,changeMaximum} from './tracker-core.js?v=2e05ec40a38d';
 const $=s=>document.querySelector(s);let state=fresh(),notice='',selected=null,opener=null,mode='add',draft=0,step=1,maxMode=false,avatarUI=null;
 try{const current=localStorage.getItem(KEY);if(current)state=normalize(JSON.parse(current));else{const old=localStorage.getItem('fabula-mobile-v2')||localStorage.getItem('fabula-mobile-v1');if(old)state=migrate(JSON.parse(old));}}catch{notice='Sauvegarde illisible. Vous pouvez importer une copie.';}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));$('#saved').textContent='Enregistré sur cet appareil';}catch{$('#saved').textContent='Sauvegarde indisponible : exportez vos valeurs.';}}

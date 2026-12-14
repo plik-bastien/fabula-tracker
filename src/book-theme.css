@@ -1,7 +1,7 @@
 /* Palette et cadres inspirés du livre de base, sans reprendre ses illustrations. */
 :root{color-scheme:light;background:#f9fbf8;color:#233c34;--muted:#5e7268;--gold:#31594d;--jade:#31594d;--sage:#e2eee3;--paper:#fff;--heading:'Arial Narrow','Aptos Narrow','Liberation Sans Narrow',Impact,sans-serif}
 body{background:#f9fbf8;background-image:linear-gradient(125deg,#dceade30 0%,transparent 38%,#e7f0e52e 100%);color:#233c34}
-main{background:#fff;border-left:3px double #45685c;border-right:3px double #45685c;margin-top:0;padding:24px 18px 30px;box-shadow:0 12px 35px #214b3c09;min-height:50svh}
+main{background:#fff;border-left:0;border-right:0;margin-top:0;padding:24px 18px 30px;box-shadow:0 12px 35px #214b3c09;min-height:50svh}
 button{color:#31594d;background:#edf4ed;border-color:#759385;border-radius:4px}button:hover{background:#e2eee3}button:focus-visible,input:focus,select:focus,summary:focus-visible{outline-color:#a07636}
 #cards{gap:15px 12px}.card,.card:hover{position:relative;background:#fff;border:1px solid #5b7d6e;border-radius:3px;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px #dce8df;padding:14px;--accent:#466f5d!important}
 .card::before{content:'';position:absolute;left:-4px;top:-4px;width:7px;height:7px;transform:rotate(45deg);background:#fff;border:1px solid #466f5d;box-shadow:inset 0 0 0 1px #fff;pointer-events:none}
