@@ -1,4 +1,4 @@
-import {validAvatar} from './avatar.js?v=4fca1d72bbc1';
+import {validAvatar} from './avatar.js?v=1087e46fb4b8';
 export const ATTRS=[{key:'DEX',name:'Dextérité'},{key:'INT',name:'Intuition'},{key:'PUI',name:'Puissance'},{key:'VOL',name:'Volonté'}];
 export const STATES={'Affaibli':['PUI'],'Empoisonné':['PUI','VOL'],'Enragé':['DEX','INT'],'Étourdi':['INT'],'Ralenti':['DEX'],'Traumatisé':['VOL']};
 export function currentDie(s,a){return Math.max(6,s.attrs[a]-2*s.states.filter(n=>STATES[n]?.includes(a)).length);}
