@@ -1,0 +1,1 @@
+{"name":"fabula-mobile-tracker","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node tracker-checks.mjs && node avatar-checks.mjs && node attributes-checks.mjs"}}

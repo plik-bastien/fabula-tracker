@@ -1,0 +1,14 @@
+import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';import {createHash} from 'node:crypto';import {execFileSync} from 'node:child_process';
+const root=path.dirname(fileURLToPath(import.meta.url)),source=path.join(root,'src'),out=path.resolve(root,'dist');
+if(path.relative(root,out)!=='dist'||out!==path.join(root,'dist'))throw Error('Destination de build invalide.');
+const js=['tracker.js','tracker-core.js','avatar.js'],css=['tracker.css','book-theme.css','book-dark.css'];
+const files=Object.fromEntries(['index.html',...js,...css].map(name=>[name,fs.readFileSync(path.join(source,name),'utf8')]));
+for(const name of js)execFileSync(process.execPath,['--check',path.join(source,name)],{stdio:'inherit'});
+const version=createHash('sha256').update(Object.values(files).join('\n')).digest('hex').slice(0,12);
+let html=files['index.html'].replace(/<link rel="stylesheet" href="(?:tracker|book-theme|book-dark)\.css[^\"]*">/g,'').replace('</head>',`<link rel="stylesheet" href="app.css?v=${version}"></head>`).replace(/tracker\.js\?v=[^\"]*/g,`tracker.js?v=${version}`);
+for(const id of ['avatarHero','cards','attributes','states','dialog'])if(!html.includes(`id="${id}"`))throw Error('Contrôle manquant : '+id);
+fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
+fs.writeFileSync(path.join(out,'index.html'),html.trim());
+fs.writeFileSync(path.join(out,'app.css'),css.map(name=>files[name]).join('\n').replace(/\/\*[\s\S]*?\*\//g,'').replace(/\s+/g,' ').replace(/\s*([{};])\s*/g,'$1').trim());
+for(const name of js)fs.writeFileSync(path.join(out,name),files[name].replace(/\.js\?v=[^'"\s]+/g,`.js?v=${version}`).trim()+'\n');
+console.log(`dist prêt : ${out} · 5 fichiers · version ${version}`);
