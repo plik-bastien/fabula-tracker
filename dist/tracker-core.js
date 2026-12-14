@@ -1,4 +1,4 @@
-import {validAvatar} from './avatar.js';
+import {validAvatar} from './avatar.js?v=avatar-controls-4';
 export const KEY='fabula-tracker-v1';
 export const ITEMS=[{key:'hp',name:'Vie',unit:'PV',icon:'♥',max:'hpMax',color:'#f49b95'},{key:'mp',name:'Magie',unit:'PM',icon:'✦',max:'mpMax',color:'#9dbbfa'},{key:'ip',name:'Inventaire',unit:'PI',icon:'◈',max:'ipMax',color:'#99d9c0'},{key:'fp',name:'Fabula',unit:'PF',icon:'✧',color:'#f1cf8e'},{key:'xp',name:'Expérience',unit:'XP',icon:'✺',color:'#c7a8f4'},{key:'level',name:'Niveau',unit:'',icon:'◇',color:'#a7cddc'},{key:'initiative',name:'Initiative',unit:'',icon:'⚡',color:'#f1cf8e',signed:true,combat:true},{key:'def',name:'Défense',unit:'',icon:'◇',color:'#b8d7e9',combat:true},{key:'mdef',name:'Défense magique',unit:'',icon:'✦',color:'#bbaef4',combat:true}];
 export const fresh=()=>({app:'fabula-tracker',version:1,hp:45,hpMax:45,mp:45,mpMax:45,ip:6,ipMax:6,fp:3,xp:0,level:5,initiative:0,def:8,mdef:8,avatar:'',name:'',parallax:true});
