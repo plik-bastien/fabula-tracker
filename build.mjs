@@ -5,7 +5,7 @@ const js=['tracker.js','tracker-core.js','avatar.js','install.js','splash.js'],c
 const icons=['icon-180.png','icon-192.png','icon-512.png'];
 const files=Object.fromEntries(['index.html','manifest.webmanifest',...js,...css].map(name=>[name,fs.readFileSync(path.join(source,name),'utf8')]));
 for(const name of js)execFileSync(process.execPath,['--check',path.join(source,name)],{stdio:'inherit'});
-const version=createHash('sha256').update(Object.values(files).join('\n')+fs.readFileSync(path.join(source,'assets/fabula-cover.jpg')).toString('base64')+icons.map(n=>fs.readFileSync(path.join(source,'icons',n)).toString('base64')).join('')).digest('hex').slice(0,12);
+const version=createHash('sha256').update(Object.values(files).join('\n')+fs.readFileSync(path.join(source,'assets/selenia-saga.webp')).toString('base64')+icons.map(n=>fs.readFileSync(path.join(source,'icons',n)).toString('base64')).join('')).digest('hex').slice(0,12);
 let html=files['index.html'].replace(/<link rel="stylesheet" href="(?:tracker|book-theme|book-dark)\.css[^\"]*">/g,'').replace('</head>',`<link rel="stylesheet" href="app.css?v=${version}"></head>`).replace(/tracker\.js\?v=[^\"]*/g,`tracker.js?v=${version}`);
 html=html.replace('src="install.js"',`src="install.js?v=${version}"`).replace('src="splash.js"',`src="splash.js?v=${version}"`);
 for(const id of ['avatarHero','cards','attributes','states','dialog'])if(!html.includes(`id="${id}"`))throw Error('Contrôle manquant : '+id);
@@ -14,5 +14,5 @@ fs.writeFileSync(path.join(out,'index.html'),html.trim());
 fs.writeFileSync(path.join(out,'app.css'),css.map(name=>files[name]).join('\n').replace(/\/\*[\s\S]*?\*\//g,'').replace(/\s+/g,' ').replace(/\s*([{};])\s*/g,'$1').trim());
 for(const name of js)fs.writeFileSync(path.join(out,name),files[name].replace(/\.js\?v=[^'"\s]+/g,`.js?v=${version}`).trim()+'\n');
 fs.writeFileSync(path.join(out,'manifest.webmanifest'),files['manifest.webmanifest']);fs.mkdirSync(path.join(out,'icons'),{recursive:true});for(const name of icons)fs.copyFileSync(path.join(source,'icons',name),path.join(out,'icons',name));
-fs.mkdirSync(path.join(out,'assets'),{recursive:true});fs.copyFileSync(path.join(source,'assets/fabula-cover.jpg'),path.join(out,'assets/fabula-cover.jpg'));
+fs.mkdirSync(path.join(out,'assets'),{recursive:true});fs.copyFileSync(path.join(source,'assets/selenia-saga.webp'),path.join(out,'assets/selenia-saga.webp'));
 console.log(`dist prêt : ${out} · 12 fichiers · version ${version}`);
